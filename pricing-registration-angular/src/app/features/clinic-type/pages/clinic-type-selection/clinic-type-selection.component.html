@@ -1,0 +1,55 @@
+﻿<div [ngClass]="{'bg-gray-900': dark, 'bg-gray-50': !dark}" class="min-h-screen transition-colors duration-200">
+  <!-- Header -->
+  <app-header></app-header>
+
+  <div class="max-w-4xl mx-auto px-4 pb-16">
+    <h1 [ngClass]="{'text-white': dark, 'text-gray-900': !dark}" class="text-4xl font-bold text-center mb-4">
+      اختيار نوع العيادة
+    </h1>
+    <p [ngClass]="{'text-gray-400': dark, 'text-gray-600': !dark}" class="text-center mb-12 text-lg">
+      اختر نوع عيادتك للمتابعة
+    </p>
+
+    <div class="grid md:grid-cols-2 gap-8">
+      <!-- بوكس العيادات البيطرية -->
+      <div
+        (click)="handleSelectType('veterinary')"
+        [ngClass]="{
+          'bg-gray-800 border border-gray-700 hover:border-pink-500': dark,
+          'bg-white shadow-lg hover:shadow-2xl': !dark
+        }"
+        class="rounded-2xl p-8 transition-all duration-300 hover:scale-105 cursor-pointer"
+      >
+        <div class="text-center">
+          <div class="text-6xl mb-4">🏥</div>
+          <h2 [ngClass]="{'text-white': dark, 'text-gray-900': !dark}" class="text-2xl font-bold mb-4">
+            عيادات بيطرية
+          </h2>
+          <p [ngClass]="{'text-gray-400': dark, 'text-gray-600': !dark}" class="text-sm">
+            للعيادات البيطرية المتخصصة في رعاية الحيوانات
+          </p>
+        </div>
+      </div>
+
+      <!-- بوكس العيادات الأخرى -->
+      <div
+        (click)="handleSelectType('other')"
+        [ngClass]="{
+          'bg-gray-800 border border-gray-700 hover:border-pink-500': dark,
+          'bg-white shadow-lg hover:shadow-2xl': !dark
+        }"
+        class="rounded-2xl p-8 transition-all duration-300 hover:scale-105 cursor-pointer"
+      >
+        <div class="text-center">
+          <div class="text-6xl mb-4">🏪</div>
+          <h2 [ngClass]="{'text-white': dark, 'text-gray-900': !dark}" class="text-2xl font-bold mb-4">
+            عيادة أخرى
+          </h2>
+          <p [ngClass]="{'text-gray-400': dark, 'text-gray-600': !dark}" class="text-sm">
+            للعيادات والمراكز الأخرى
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

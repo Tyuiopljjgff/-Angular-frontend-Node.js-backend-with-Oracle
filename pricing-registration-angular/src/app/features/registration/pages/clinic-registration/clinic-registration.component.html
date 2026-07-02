@@ -1,0 +1,66 @@
+﻿<div [ngClass]="{'bg-gray-900': dark, 'bg-gray-50': !dark}" class="min-h-screen transition-colors duration-200">
+  <app-header></app-header>
+
+  <div style="max-width: 500px; margin: 50px auto; padding: 20px;">
+    <h2 [ngClass]="{'text-white': dark, 'text-gray-900': !dark}" class="text-2xl font-bold mb-6 text-center">
+      تسجيل العيادة
+    </h2>
+    
+    <div *ngIf="error" class="p-3 bg-red-50 border border-red-200 text-red-600 rounded-lg text-sm mb-4">
+      {{ error }}
+    </div>
+    
+    <ng-container *ngIf="message; else formTemplate">
+      <div [ngClass]="{
+        'bg-red-50 text-red-600': message.includes('خطأ') || message.includes('error') || message.includes('Error'),
+        'bg-green-50 text-green-800': !(message.includes('خطأ') || message.includes('error') || message.includes('Error'))
+      }" class="p-4 rounded-lg text-center">
+        {{ message }}
+      </div>
+    </ng-container>
+    
+    <ng-template #formTemplate>
+      <form (submit)="handleSubmit($event)">
+        <div style="margin-bottom: 20px;">
+          <label [ngClass]="{'text-gray-300': dark, 'text-gray-700': !dark}" class="block mb-2 font-medium">
+            اسم العيادة
+          </label>
+          <input
+            type="text"
+            [(ngModel)]="clinicName"
+            name="clinicName"
+            (focus)="setFocus('name')"
+            (blur)="clearFocus()"
+            required
+            [maxlength]="MAX_CLINIC_NAME_LENGTH"
+            [ngStyle]="getInputStyle('name')"
+          />
+        </div>
+        
+        <div style="margin-bottom: 25px;">
+          <label [ngClass]="{'text-gray-300': dark, 'text-gray-700': !dark}" class="block mb-2 font-medium">
+            البريد الإلكتروني
+          </label>
+          <input
+            type="email"
+            [(ngModel)]="email"
+            name="email"
+            (focus)="setFocus('email')"
+            (blur)="clearFocus()"
+            required
+            [maxlength]="MAX_EMAIL_LENGTH"
+            [ngStyle]="getInputStyle('email')"
+          />
+        </div>
+        
+        <button
+          type="submit"
+          [disabled]="loading"
+          style="background: #FA5990; color: #fff; border: none; padding: 12px 30px; border-radius: 25px; cursor: pointer; width: 100%; font-size: 16px; font-weight: bold;"
+        >
+          {{ loading ? 'جارٍ الإرسال...' : 'تسجيل' }}
+        </button>
+      </form>
+    </ng-template>
+  </div>
+</div>

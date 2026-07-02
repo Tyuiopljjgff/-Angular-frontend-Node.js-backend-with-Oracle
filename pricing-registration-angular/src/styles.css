@@ -1,0 +1,13 @@
+﻿@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+body {
+  margin: 0;
+  font-family: sans-serif;
+  background: #f8f9fa;
+}
+
+.dark body {
+  background: #1a1a2e;
+}

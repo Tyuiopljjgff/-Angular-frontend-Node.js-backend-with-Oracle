@@ -1,0 +1,55 @@
+﻿<div [ngClass]="{'bg-gray-900': dark, 'bg-gray-50': !dark}" class="min-h-screen transition-colors duration-200">
+  <app-header></app-header>
+
+  <div class="max-w-4xl mx-auto px-4 pb-16">
+    <h1 [ngClass]="{'text-white': dark, 'text-gray-900': !dark}" class="text-4xl font-bold text-center mb-4">
+      اختر خطة عيادتك
+    </h1>
+    <p [ngClass]="{'text-gray-400': dark, 'text-gray-600': !dark}" class="text-center mb-12 text-lg">
+      <ng-container *ngIf="clinicType === 'veterinary'; else otherType">
+        اختر الخطة المناسبة لعيادتك البيطرية
+      </ng-container>
+      <ng-template #otherType>
+        اختر الخطة المناسبة لعيادتك
+      </ng-template>
+    </p>
+
+    <div [ngClass]="{'md:grid-cols-2': plans.length === 2, 'md:grid-cols-1 max-w-md mx-auto': plans.length !== 2}" class="grid gap-8">
+      <div
+        *ngFor="let plan of plans"
+        [ngClass]="{
+          'bg-gray-800 border border-gray-700 hover:border-pink-500': dark,
+          'bg-white shadow-lg hover:shadow-2xl': !dark
+        }"
+        class="rounded-2xl p-8 transition-all duration-300 hover:scale-105"
+      >
+        <h2 [ngClass]="{'text-white': dark, 'text-gray-900': !dark}" class="text-2xl font-bold mb-4">
+          {{ plan.name }}
+        </h2>
+        
+        <ul class="space-y-3 mb-8">
+          <li *ngFor="let feature of plan.features" [ngClass]="{'text-gray-300': dark, 'text-gray-700': !dark}" class="flex items-center gap-2">
+            <span class="text-pink-500">✓</span>
+            {{ feature }}
+          </li>
+        </ul>
+
+        <div class="mb-6">
+          <p [ngClass]="{'text-white': dark, 'text-gray-900': !dark}" class="text-3xl font-bold">
+            ${{ plan.priceUSD }}
+          </p>
+          <p [ngClass]="{'text-gray-400': dark, 'text-gray-500': !dark}" class="text-sm">
+            ({{ plan.priceJOD }} دينار)
+          </p>
+        </div>
+
+        <button
+          (click)="handleChoose(plan)"
+          class="w-full bg-pink-500 text-white py-3 px-6 rounded-xl hover:bg-pink-600 transition-colors font-semibold text-lg"
+        >
+          اختيار
+        </button>
+      </div>
+    </div>
+  </div>
+</div>

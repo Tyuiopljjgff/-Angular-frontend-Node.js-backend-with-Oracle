@@ -1,0 +1,16 @@
+﻿<div style="max-width: 600px; margin: 50px auto; text-align: center; padding: 0 20px;">
+  <ng-container *ngIf="plan; else loadingTemplate">
+    <h2 style="font-size: 1.8rem; margin-bottom: 10px;">إتمام الدفع - {{ plan.name }}</h2>
+    <p style="font-size: 1.2rem; margin-bottom: 30px;">المبلغ: {{ plan.priceUSD }} دولار</p>
+    
+    <div *ngIf="error" class="p-3 bg-red-50 border border-red-200 text-red-600 rounded-lg text-sm mb-4">
+      {{ error }}
+    </div>
+    
+    <div id="paypal-button-container"></div>
+  </ng-container>
+  
+  <ng-template #loadingTemplate>
+    <div class="text-center mt-10 text-lg">Loading...</div>
+  </ng-template>
+</div>
